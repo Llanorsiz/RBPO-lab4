@@ -1,6 +1,9 @@
 package kurban.softwareProducts.user.service;
 
+import kurban.softwareProducts.common.exception.base.BadRequestException;
+import kurban.softwareProducts.common.exception.base.ConflictException;
 import kurban.softwareProducts.common.exception.base.ForbiddenException;
+import kurban.softwareProducts.common.util.PasswordUtils;
 import kurban.softwareProducts.developmentTask.repository.DevelopmentTaskRepository;
 import kurban.softwareProducts.softwareProduct.repository.SoftwareProductRepository;
 import kurban.softwareProducts.user.exception.UserNotFoundException;
@@ -10,7 +13,6 @@ import kurban.softwareProducts.user.repository.UserRepository;
 import kurban.softwareProducts.user.web.request.CreateUserRequest;
 import kurban.softwareProducts.user.web.request.UpdateUserRequest;
 import kurban.softwareProducts.user.web.response.UserResponse;
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -48,6 +50,15 @@ public class UserService {
 
     @Transactional
     public UserResponse createUser(CreateUserRequest request) {
+
+        if(userRepository.existsByUsername(request.getUsername())){
+            throw new ConflictException("Имя занято");
+        }
+
+        if (PasswordUtils.isWeak(request.getPassword())) {
+            throw new BadRequestException("Пароль: минимум 8 символов, буквы и цифры");
+        }
+
         User user = new User();
         user.setUsername(request.getUsername());
         user.setPassword(passwordEncoder.encode(request.getPassword()));

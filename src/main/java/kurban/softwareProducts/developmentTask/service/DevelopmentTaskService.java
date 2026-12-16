@@ -122,7 +122,8 @@ public class DevelopmentTaskService {
     @Transactional
     public DevelopmentTaskResponse createDevelopmentTask(CreateDevelopmentTaskRequest request) {
 
-        if (!userRepository.existsById(request.getAssigneeUserId())) {
+        if (request.getAssigneeUserId() != null
+                && !userRepository.existsById(request.getAssigneeUserId())) {
             throw new UserNotFoundException();
         }
 

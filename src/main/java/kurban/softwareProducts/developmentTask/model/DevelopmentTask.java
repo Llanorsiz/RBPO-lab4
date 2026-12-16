@@ -17,7 +17,7 @@ public class DevelopmentTask {
     @Column(nullable = false)
     private Long productId;
 
-    @Column(nullable = false)
+    @Column
     private Long assigneeUserId;
 
     @Column(nullable = false)
