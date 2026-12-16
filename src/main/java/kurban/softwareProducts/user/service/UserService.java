@@ -10,8 +10,10 @@ import kurban.softwareProducts.user.repository.UserRepository;
 import kurban.softwareProducts.user.web.request.CreateUserRequest;
 import kurban.softwareProducts.user.web.request.UpdateUserRequest;
 import kurban.softwareProducts.user.web.response.UserResponse;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -29,6 +31,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final SoftwareProductRepository softwareProductRepository;
     private final DevelopmentTaskRepository developmentTaskRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public List<UserResponse> getUsers() {
         return userRepository.findAll()
@@ -45,7 +48,9 @@ public class UserService {
 
     @Transactional
     public UserResponse createUser(CreateUserRequest request) {
-        User user = userMapper.fromCreateUserRequest(request);
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
         userRepository.save(user);
         return userMapper.toUserResponse(user);
     }

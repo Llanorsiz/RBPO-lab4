@@ -62,7 +62,7 @@ paths:
               releaseId: 2
               progress: TO_DO
   /development-tasks/1:
-    put:
+    patch:
       summary: Update
       responses: {}
       tags:
@@ -133,7 +133,7 @@ paths:
               releaseId: 2
               progress: TO_DO
   /releases/1:
-    put:
+    patch:
       summary: Update
       responses: {}
       tags:
@@ -200,7 +200,7 @@ paths:
               productId: 1
               status: ACTUAL
   /release-checks/1:
-    put:
+    patch:
       summary: Update
       responses: {}
       tags:
@@ -279,7 +279,7 @@ paths:
         - responsible
         - '1'
   /software-products/1:
-    put:
+    patch:
       summary: Update
       responses: {}
       tags:
@@ -340,7 +340,7 @@ paths:
               name: Mtuci
               responsibleUserId: 1
   /users/5:
-    put:
+    patch:
       summary: Update
       responses: {}
       tags:
@@ -426,6 +426,18 @@ paths:
             example:
               username: Kurban123456
               password: qwerty123456
+  /development-tasks/1/move/2:
+    patch:
+      summary: MoveToRelease
+      responses: {}
+      tags:
+        - development-tasks
+  /releases/2/publish:
+    patch:
+      summary: PublishRelease
+      responses: {}
+      tags:
+        - releases
 components:
   securitySchemes:
     BasicAuth:

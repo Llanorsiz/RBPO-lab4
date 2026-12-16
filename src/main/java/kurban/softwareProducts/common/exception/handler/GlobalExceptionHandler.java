@@ -26,6 +26,11 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler
+    public ResponseEntity<ProblemDetail> handle(IllegalArgumentException e) {
+        return error(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler
     public ResponseEntity<ProblemDetail> handle(ForbiddenException e) {
         return error(HttpStatus.FORBIDDEN, e.getMessage());
     }

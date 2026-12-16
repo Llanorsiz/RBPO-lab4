@@ -11,7 +11,5 @@ import org.mapstruct.MappingTarget;
 public interface UserMapper {
     UserResponse toUserResponse(User user);
 
-    User fromCreateUserRequest(CreateUserRequest request);
-
     void updateFromUpdateUserRequest(UpdateUserRequest request, @MappingTarget User user);
 }

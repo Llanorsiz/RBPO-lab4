@@ -35,9 +35,15 @@ public class ReleaseController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/{releaseId}")
+    @PatchMapping("/{releaseId}")
     public ReleaseResponse updateRelease(@PathVariable Long releaseId, @RequestBody UpdateReleaseRequest request) {
         return releaseService.updateRelease(releaseId, request);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{releaseId}/publish")
+    public void publishRelease(@PathVariable Long releaseId){
+        releaseService.publishRelease(releaseId);
     }
 
     @PreAuthorize("hasRole('ADMIN')")

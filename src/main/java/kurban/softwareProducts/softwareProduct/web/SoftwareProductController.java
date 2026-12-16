@@ -32,13 +32,15 @@ public class SoftwareProductController {
         return softwareProductService.changeResponsibleUser(productId, newResponsibleUserId);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public SoftwareProductResponse createSoftwareProduct(@RequestBody CreateSoftwareProductRequest request) {
         return softwareProductService.createSoftwareProduct(request);
     }
 
-    @PutMapping("/{softwareProductId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{softwareProductId}")
     public SoftwareProductResponse updateSoftwareProduct(@PathVariable Long softwareProductId, @RequestBody UpdateSoftwareProductRequest request) {
         return softwareProductService.updateSoftwareProduct(softwareProductId, request);
     }

@@ -37,6 +37,11 @@ public class DevelopmentTaskController {
         return developmentTaskService.assignTask(taskId, userId);
     }
 
+    @PatchMapping("/{taskId}/move/{releaseId}")
+    public DevelopmentTaskResponse moveToRelease(@PathVariable Long taskId, @PathVariable Long releaseId) {
+        return developmentTaskService.moveToRelease(taskId, releaseId);
+    }
+
     @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
@@ -44,7 +49,8 @@ public class DevelopmentTaskController {
         return developmentTaskService.createDevelopmentTask(request);
     }
 
-    @PutMapping("/{developmentTaskId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{developmentTaskId}")
     public DevelopmentTaskResponse updateDevelopmentTask(@PathVariable Long developmentTaskId, @RequestBody UpdateDevelopmentTaskRequest request) {
         return developmentTaskService.updateDevelopmentTask(developmentTaskId, request);
     }

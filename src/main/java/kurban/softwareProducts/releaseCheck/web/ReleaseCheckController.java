@@ -27,13 +27,15 @@ public class ReleaseCheckController {
         return releaseCheckService.getReleaseCheck(releaseCheckId);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping("/releases/{releaseId}")
     public ReleaseCheckResponse createReleaseCheck(@PathVariable Long releaseId, @RequestBody CreateReleaseCheckRequest request) {
         return releaseCheckService.createReleaseCheck(releaseId, request);
     }
 
-    @PutMapping("/{releaseCheckId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{releaseCheckId}")
     public ReleaseCheckResponse updateReleaseCheck(@PathVariable Long releaseCheckId, @RequestBody UpdateReleaseCheckRequest request) {
         return releaseCheckService.updateReleaseCheck(releaseCheckId, request);
     }
